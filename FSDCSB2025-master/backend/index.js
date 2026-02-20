@@ -83,6 +83,25 @@ const server = http.createServer(async(req, res) => {
             msg: jsondata
         }));
     }
+
+    else if (req.url === "/register" && req.method === "POST") {
+        let arr = [];
+        let body = "";
+        req.on('data', (chunk) => {
+            body += chunk;
+        });
+        
+        req.on('end', () => {
+           const {name, email, password} = JSON.parse(body);
+           console.log(name+email+password);
+            res.setHeader('Content-Type', 'application/json');
+
+        
+        
+        res.end(JSON.stringify({ msg:"student registered successfully"}));
+       
+        });
+    }
     else {
 
         res.setHeader('Content-Type', 'text/html');
