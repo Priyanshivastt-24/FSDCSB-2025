@@ -13,4 +13,38 @@ function dataWrite(){
     }
     return statusmsg;
 }
-module.exports=dataWrite;
+
+function dataRead(){
+    let statusmsg="";
+    try{
+       const fdata = fs.readFileSync('studentdata.txt',{encoding:'utf-8'})
+       statusmsg= fdata;
+    }catch(e){
+       statusmsg = e;
+    }
+    return statusmsg;   
+}
+
+function deleteFile(){
+    let statusmsg="";
+     try{
+     fsi.unlink("studentdata.txt");
+     statusmsg = "File deleted successfully!!!";
+     }
+     catch(e){
+       statusmsg = "Error: " + e;
+     }
+     return statusmsg;
+}
+
+async function readFileAsync(){
+    let statusmsg="";
+    try{
+        statusmsg = await fs1.readFile('student.json',{encoding:'utf-8'})
+    }catch(e){
+    statusmsg =e;
+    }
+    return statusmsg;
+}
+const obj ={dataWrite,dataRead,deleteFile,readFileAsync}
+module.exports=obj;

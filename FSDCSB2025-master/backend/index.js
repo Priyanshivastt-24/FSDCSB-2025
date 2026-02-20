@@ -1,7 +1,7 @@
 const http = require('http');
 const PORT = 4004;
 const apidata = require('./apiCalling');
-const dataWrite = require('./usefsmodule');
+const {dataWrite,dataRead,deleteFile,readFileAsync} = require('./usefsmodule');
 const server = http.createServer(async(req, res) => {
 
     res.setHeader('Access-Control-Allow-Origin', '*');
@@ -33,7 +33,7 @@ const server = http.createServer(async(req, res) => {
 
         const jsondata = await apidata();
 
-        // ✅ FIXED LINE
+       
         res.end(JSON.stringify({
             msg: jsondata
         }));
@@ -45,11 +45,44 @@ const server = http.createServer(async(req, res) => {
 
         const jsondata = dataWrite();
 
-        // ✅ FIXED LINE
+       
         res.end(JSON.stringify({
             msg: jsondata
         }));
     } 
+
+    else if (req.url === "/dataread" && req.method === "GET") {
+
+        res.setHeader('Content-Type', 'application/json');
+
+        const jsondata = dataRead();
+
+        
+        res.end(JSON.stringify({
+            msg: jsondata
+        }));
+    }
+     else if (req.url === "/deleteFile" && req.method === "GET") {
+
+        res.setHeader('Content-Type', 'application/json');
+
+        const jsondata = deleteFile();
+
+        
+        res.end(JSON.stringify({
+            msg: jsondata
+        }));
+    } 
+    else if (req.url === "/datareadasync" && req.method === "GET") {
+
+        res.setHeader('Content-Type', 'application/json');
+
+        const jsondata = await readFileAsync();
+        
+        res.end(JSON.stringify({
+            msg: jsondata
+        }));
+    }
     else {
 
         res.setHeader('Content-Type', 'text/html');
